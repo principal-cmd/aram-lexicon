@@ -1,16 +1,27 @@
 # Aram Tamil Palli Learning Hub · Lexicon
 
-Checkpoint of the Standard Speeds build. The application uses Cloudflare Pages advanced mode (_worker.js).
+Standard Speeds checkpoint. Source files are available at the repository root. The complete public-safe build, including images and audio, is stored in the 13 backup parts.
 
-## Configuration
-Set the encrypted Cloudflare bindings HUB_PASSWORD, SESSION_SECRET (at least 32 characters), and STUDENTS_JSON (a JSON object mapping two-digit ID endings to first names). Keep the roster and secrets private. The worker returns 503 until configured.
+## Restore
 
-## Deployment
-Deploy the complete restored folder with Wrangler:
+From the repository root run
+
 ```bash
-npx wrangler pages deploy . --project-name=aram-learning --branch=main
+python3 restore_checkpoint.py
 ```
-The public checkpoint excludes the student roster and credentials. The original deployment is unchanged.
 
-## Assets
-CHECKPOINT_MANIFEST.json records the SHA-256 and size of every file in the original public-safe build. Verify these before deployment. Any missing assets must be restored from the private Standard Speeds build archive.
+This creates `restored-hub/` and verifies the archive and individual files.
+
+## Cloudflare configuration
+
+The worker requires encrypted bindings `HUB_PASSWORD`, `SESSION_SECRET` (at least 32 characters), and `STUDENTS_JSON` (a JSON object mapping two-digit ID endings to first names). Keep these private. The original live deployment has not been changed.
+
+## Deploy
+
+After configuring the bindings and verifying the restored build, run
+
+```bash
+npx wrangler pages deploy restored-hub --project-name=aram-learning --branch=main
+```
+
+The public checkpoint excludes the student roster and credentials. Do not commit them to GitHub.
