@@ -1,0 +1,11 @@
+/* Aram letterhead colours */
+:root{--aram-yellow:#f9dc52;--aram-bronze:#8c712f;--aram-ink:#302719;--aram-line:#e5d69c}
+body{background-color:#fff!important;color:var(--aram-ink)!important}
+header,.aram-brand-strip{background:linear-gradient(to right,var(--aram-yellow) 0 17%,#fff 17% 87%,var(--aram-yellow) 87% 100%) center / 100% 52% no-repeat #fff!important;border-bottom:2px solid var(--aram-yellow)!important;color:#70551d!important}
+header .brand,.aram-brand-strip{color:#70551d!important}
+h1,h2,h3,.brand{color:var(--aram-ink)!important}
+p,.source,.hint,.empty{color:#514a3e!important}
+.card,.panel{background:#fff!important;border-color:var(--aram-line)!important}
+.tag,.score,.word-list span{background:#fff2b6!important;color:#59461e!important}
+button.primary,.version-buttons button[aria-pressed="true"],button.active,.activity-list .active,.aram-logout button{background:var(--aram-yellow)!important;color:var(--aram-ink)!important;border-color:#b99b45!important}
+button:focus-visible,a:focus-visible,select:focus-visible{outline-color:#87691e!important}

@@ -9,6 +9,12 @@
  stage.append(box);
  const $=id=>document.getElementById(id), note=$('cast-note'), button=$('aram-cast'), controls=$('cast-controls'), seek=$('cast-seek');
  let session=null, remote=null, ready=false, sdkLoaded=false, applying=false;
+ audio.addEventListener('aramremoteaction',e=>{
+  if(!session)return;
+  e.preventDefault();
+  if(e.detail.type==='seek-play'){message({type:'seek',time:e.detail.time});message({type:'play'});}
+  else if(e.detail.type==='toggle')message({type:remote?.paused?'play':'pause'});
+ });
  function message(m){if(session)session.sendMessage(ns,m).catch(()=>{note.textContent='Cast connection failed. Try reconnecting.'})}
  function detach(){
   if(session)try{session.removeMessageListener(ns,onMessage)}catch(e){}

@@ -30,7 +30,7 @@ function selectSong(i){
  $('title').textContent=s.title;$('lesson').textContent=(i===5||i===34)?'நிலை 1 · பாடம் 10 · பக்கம் 44':(s.lesson||lessons[i]);
  
  $('lyrics').replaceChildren();audio.src=s.audio;audio.defaultPlaybackRate=audio.playbackRate=Number($('speed').value);audio.loop=$('repeat').checked;
- s.cues.forEach(c=>{const b=document.createElement('button');b.className='lyric';const time=document.createElement('time');time.textContent=format(c.start);const span=document.createElement('span');span.textContent=c.text;b.append(time,span);b.onclick=()=>{audio.currentTime=c.start;update();play()};$('lyrics').append(b)});update();
+ s.cues.forEach(c=>{const b=document.createElement('button');b.className='lyric';const time=document.createElement('time');time.textContent=format(c.start);const span=document.createElement('span');span.textContent=c.text;b.append(time,span);b.onclick=()=>{window.aramSeekAndPlay?window.aramSeekAndPlay(audio,c.start):(audio.currentTime=c.start,play());update()};$('lyrics').append(b)});update();
 }
 
 audio.addEventListener('play',()=>{cancelAnimationFrame(frame);animate()});
