@@ -35,7 +35,7 @@ function secure(response) {
 }
 function login(message="", status=200) {
   return secure(new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aram Learning Hub</title>
-  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#eee5ff,#fbf8ff);font:16px system-ui;color:#38205b}main{width:min(340px,85vw);background:white;padding:28px;border-radius:20px;box-shadow:0 8px 30px #38205b22}input,button{box-sizing:border-box;width:100%;padding:12px;border-radius:9px;font:inherit;margin-top:10px}button{background:#53338a;color:white;border:0;cursor:pointer}input{border:1px solid #ad9ec6}p{line-height:1.5}</style>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fcf9ef,#fefdfb);font:16px system-ui;color:#5b4520}main{width:min(340px,85vw);background:white;padding:28px;border-radius:20px;box-shadow:0 8px 30px #5b452022}input,button{box-sizing:border-box;width:100%;padding:12px;border-radius:9px;font:inherit;margin-top:10px}button{background:#a67a17;color:white;border:0;cursor:pointer}input{border:1px solid #e9ce7b}p{line-height:1.5}</style>
   <main><h1 lang="ta">அறம் தமிழ்ப்பள்ளி</h1><h2>Learning Hub</h2><p>Enter your student ID digits and the shared access password.</p><p role="alert">${message}</p>
   <form method="post" action="/__login"><label for="digits">Student ID ending (e.g. 1 or 01)</label><input id="digits" name="digits" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required><label for="password">Access password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button>Sign in</button></form></main></html>`,
   {status,headers:{"Content-Type":"text/html; charset=utf-8"}}));
@@ -129,7 +129,7 @@ export default {
       const digits=cookie(request).split(".")[2];
       const name=students[digits];
       return secure(new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome to Aram</title>
-      <style>body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#e6d7ff,#fbf6ff);color:#48257d;font-family:system-ui;text-align:center}h1{font-size:clamp(2rem,8vw,5rem);animation:zoom 1.5s ease-in forwards;transform-origin:center}a{color:#48257d}@keyframes zoom{0%{transform:scale(.65);opacity:0}20%{opacity:1}100%{transform:scale(1.8);opacity:1}}@media(prefers-reduced-motion:reduce){h1{animation:none}}</style>
+      <style>body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#f9f4e3,#fefdfb);color:#8f6813;font-family:system-ui;text-align:center}h1{font-size:clamp(2rem,8vw,5rem);animation:zoom 1.5s ease-in forwards;transform-origin:center}a{color:#8f6813}@keyframes zoom{0%{transform:scale(.65);opacity:0}20%{opacity:1}100%{transform:scale(1.8);opacity:1}}@media(prefers-reduced-motion:reduce){h1{animation:none}}</style>
       <main><h1>Hi ${name}!</h1><a href="/">Continue to Learning Hub</a></main><script>setTimeout(()=>location.replace("/"),matchMedia("(prefers-reduced-motion: reduce)").matches?700:1800)</script></html>`,{headers:{"Content-Type":"text/html; charset=utf-8"}}));
     }
     if(request.method!=="GET" && request.method!=="HEAD") return secure(new Response("Method not allowed",{status:405}));

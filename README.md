@@ -1,6 +1,6 @@
-# Aram Tamil Palli Learning Hub · Lexicon
+# Aram Tamil Palli Learning Hub · Gold theme test
 
-Standard Speeds checkpoint. Source files are available at the repository root. The complete public-safe build, including images and audio, is stored in the 13 backup parts.
+Letterhead-inspired gold theme test. The archive contains the original baseline; the restore script applies this branch’s source changes. Source files are available at the repository root. The complete public-safe build, including images and audio, is stored in the 13 backup parts.
 
 ## Restore
 

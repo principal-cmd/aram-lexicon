@@ -1,7 +1,7 @@
 /* Shared layout for all song pages, including standalone songs. */
 .song-navigation {
   padding: 22px max(28px, calc((100vw - 1440px)/2));
-  background: #f2ebfb;
+  background: #fcf9f0;
 }
 .song-navigation .song-filters {
   display: flex;

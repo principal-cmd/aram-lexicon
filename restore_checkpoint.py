@@ -32,4 +32,10 @@ for name, info in manifest.items():
     p = out / name
     if p.stat().st_size != info["size"] or hashlib.sha256(p.read_bytes()).hexdigest() != info["sha256"]:
         raise SystemExit("Verification failed: " + name)
-print("Restored and verified", len(manifest), "files in", out)
+# Apply editable source files from this branch after verifying the baseline.
+for name in manifest:
+    src = root / name
+    if src.is_file() and (src.suffix in {".js", ".html", ".css", ".json", ".md", ".txt"} or src.name in {"_worker.js", "_headers"}):
+        import shutil
+        shutil.copy2(src, out / name)
+print("Restored and verified", len(manifest), "baseline files in", out)
