@@ -1,0 +1,57 @@
+/* Shared layout for all song pages, including standalone songs. */
+.song-navigation {
+  padding: 22px max(28px, calc((100vw - 1440px)/2));
+  background: #f2ebfb;
+}
+.song-navigation .song-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+}
+.song-navigation .song-filters label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 700;
+}
+.song-navigation .song-filters label:first-child { flex: 0 1 220px; }
+.song-navigation .song-filters label:last-child { flex: 1 1 300px; max-width: 650px; }
+.song-navigation select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  background-color: white;
+  font: inherit;
+  font-weight: 400;
+}
+.panels { align-items: start; }
+.lyrics-panel { grid-area: lyrics; }
+.player-panel { grid-area: player; }
+.pictures-panel { grid-area: pictures; }
+.panels {
+  grid-template-areas: "lyrics player pictures";
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.1fr);
+}
+.youtube-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
+.youtube-frame iframe, .youtube-frame #yt { width: 100%; height: 100%; border: 0; }
+@media (min-width: 851px) and (max-width: 1120px) {
+  .panels { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 850px) {
+  .panels {
+    grid-template-areas: "player" "lyrics" "pictures";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .player-panel, .pictures-panel { order: 0; }
+  .player-panel .cover { display: block; }
+  .song-navigation { position: static; padding: 16px 18px; }
+  .song-navigation .song-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .song-navigation .song-filters label:last-child { max-width: none; }
+  .panels .pictures { height: auto; min-height: 0; padding-top: 14px; }
+  .player-panel audio { width: 100%; }
+}

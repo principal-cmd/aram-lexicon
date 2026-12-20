@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>பாடல்கள் · அறம் தமிழ்ப்பள்ளி</title><link rel="stylesheet" href="style.css?v=52"><link rel="stylesheet" href="/aram-brand.css?v=1"><script defer src="/aram-brand.js?v=1"></script><link rel="stylesheet" href="song-layout.css?v=1"><style>#version-control[hidden]{display:none}#version-control:not([hidden]){display:block;margin:12px 0}#song-version{width:100%;min-height:42px}</style><style>
+#version-control[hidden]{display:none!important}
+#version-control:not([hidden]){display:block;background:#f2ebfb;padding:12px max(20px,calc((100vw - 1440px)/2));color:#392052}
+.version-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.version-buttons button{border:2px solid #8155ad;background:white;color:#533276;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.version-buttons button[aria-pressed="true"]{background:#684094;color:white}
+.version-buttons button:focus-visible{outline:3px solid #392052;outline-offset:3px}
+</style><link rel="stylesheet" href="song-stage.css?v=1"><link rel="stylesheet" href="cast-tools.css?v=1"></head>
+<body><div style="padding:10px 20px;background:#eee5fa;font:16px system-ui;color:#533276"><a href="../index.html" style="color:inherit">← கற்றல் மையம்</a></div><header><div class="brand">அறம் தமிழ்ப்பள்ளி</div><span>பாடல்கள்</span></header><div class="song-navigation" data-page="main"><div class="song-filters"><label for="song-grade">வகுப்பு<select id="song-grade"><option value="prek">முன்மழலை / Pre-K</option><option value="k">மழலை / Kindergarten</option><option value="g1" selected>நிலை 1 / Grade 1</option><option value="g2">நிலை 2 / Grade 2</option><option value="g3">நிலை 3 / Grade 3</option><option value="g4">நிலை 4 / Grade 4</option></select></label><label for="song-choice">பாடல்<select id="song-choice"><option value="2" selected>வகுப்புக்கு வந்தேன்! · பாடம் 3 · பக்கம் 13</option><option value="3">பலூன் · பாடம் 5 · பக்கம் 22</option><option value="4">எங்கள் வண்டி · பாடம் 7 · பக்கம் 30</option><option value="1">பூக்கள் · பாடம் 8 · பக்கம் 34</option><option value="0">வண்ணங்கள் · பாடம் 9 · பக்கம் 39</option><option value="5">கடற்கரைக்குப் போகலாம் · பாடம் 10 · பக்கம் 44</option><option value="6">யானை பார்! · பாடம் 11 · பக்கம் 48</option><option value="7">அண்ணாமலை அண்ணாமலை · பாடம் 14 · பக்கம் 61</option><option value="8">கடைக்குப் போகலாம் · பாடம் 16 · பக்கம் 71</option><option value="odi-vilaiyadu">ஓடி விளையாடு பாப்பா · பாடம் 17 · பக்கம் 75</option><option value="foundation-uyirmei">Foundational Uyirmei song · உயிர்மெய்</option></select></label></div></div>
+<div id="version-control" hidden role="group" aria-label="Choose song version">
+ <strong>பாடல் வடிவம் / Choose version</strong>
+ <div class="version-buttons">
+ <button type="button" data-beach-version="5" aria-pressed="true">Version 1 · Original</button>
+ <button type="button" data-beach-version="34" aria-pressed="false">Version 2 · New</button>
+ </div>
+</div>
+<main><div class="song-heading"><p class="grade">நிலை 1 · பாடல்கள்</p><h1 id="title">வண்ணங்கள்</h1><p class="subtitle" id="lesson"></p></div>
+
+<div class="panels song-workspace">
+<section class="song-stage" aria-label="பாடல் இயக்கி">
+ <div class="stage-picture"><img id="picture" alt=""></div>
+ <p id="caption" class="stage-line"></p>
+ <audio id="audio" controls preload="metadata"></audio>
+ <div class="stage-controls">
+  <div class="speed-control"><label for="speed">வேகம்</label><select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+  <button type="button" id="replay">மீண்டும்</button>
+  <label class="repeat"><input id="repeat" type="checkbox"> தொடர்ந்து பாடு</label>
+ </div>
+ <p class="playback-status" id="status" aria-live="polite"></p>
+</section>
+<details class="song-lyrics-list"><summary>அனைத்துப் பாடல் வரிகள் / Full lyrics</summary>
+ <p class="hint">ஒரு வரியைத் தொட்டால் அங்கிருந்து பாடல் ஒலிக்கும்.</p><div id="lyrics" class="lyrics"></div>
+</details>
+</div></main>
+<script src="songs.js?v=48"></script><script src="player.js?v=53"></script><script src="song-catalog.js?v=5"></script><script src="navigation.js?v=5"></script><script src="cast-config.js?v=1"></script><script src="cast-sender.js?v=5"></script></body></html>
